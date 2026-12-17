@@ -1,0 +1,2 @@
+# sxm-trip-map
+VacationPlan
