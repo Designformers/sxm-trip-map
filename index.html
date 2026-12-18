@@ -43,11 +43,10 @@
       --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-      /* Dynamic layout metrics (updated by JS on resize) */
       --top-dock-h: 92px;
       --bottom-bar-h: 54px;
 
-      /* Restrained Category Palette */
+      /* Category Palette */
       --cat-stay: #3B4252;
       --cat-dive: #0F6A62;
       --cat-hike: #C0563B;
@@ -101,7 +100,7 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     /* =========================================================================
-       1. AIRTIGHT MAP STACKING CONTEXT (isolation: isolate, z-index: 1)
+       1. ISOLATED MAP STACKING CONTEXT
        ========================================================================= */
     #map {
       position: fixed;
@@ -115,7 +114,7 @@
     }
 
     #map.filter-light .leaflet-tile-pane {
-      filter: saturate(0.82) brightness(1.01);
+      filter: saturate(0.84) brightness(1.01);
       transition: filter 240ms var(--ease);
     }
     #map.filter-dark .leaflet-tile-pane {
@@ -139,8 +138,6 @@
       border-left: 1px solid var(--border);
     }
     .leaflet-control-attribution a { color: var(--ink-secondary) !important; text-decoration: none; }
-
-    /* Hide Leaflet's default zoom control (we provide our own inside #mapControls) */
     .leaflet-control-zoom { display: none !important; }
 
     /* Custom Marker Pins */
@@ -223,7 +220,6 @@
       text-shadow: 0 1px 4px var(--bg), 0 0 8px var(--bg);
     }
 
-    /* Sleek Leaflet Tooltip on marker hover/select */
     .leaflet-tooltip.sxm-tip {
       background: var(--surface-solid);
       color: var(--ink);
@@ -238,7 +234,7 @@
     .leaflet-tooltip-top.sxm-tip::before { border-top-color: var(--surface-solid); }
 
     /* =========================================================================
-       2. MOBILE FIXED TOP FILTER DOCK (#topDock, z-index: 100)
+       2. MOBILE FIXED TOP FILTER DOCK (#topDock)
        ========================================================================= */
     #topDock {
       position: fixed;
@@ -273,7 +269,6 @@
       flex-shrink: 0;
     }
 
-    /* Prominent Dates Dropdown Trigger Button */
     .dates-trigger {
       display: inline-flex;
       align-items: center;
@@ -289,7 +284,7 @@
       cursor: pointer;
       flex-shrink: 1;
       min-width: 0;
-      max-width: 175px;
+      max-width: 190px;
       box-shadow: var(--shadow-sm);
       transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
     }
@@ -306,7 +301,7 @@
     .dates-trigger-count {
       font-size: 10px;
       font-weight: 700;
-      padding: 1px 5px;
+      padding: 1px 6px;
       border-radius: 999px;
       background: var(--surface-subtle);
       color: var(--ink-secondary);
@@ -326,36 +321,6 @@
 
     .dock-spacer { flex: 1; }
 
-    .bridge-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-solid);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .bridge-chip.is-soon {
-      border-color: var(--amber-border);
-      background: var(--amber-soft);
-      color: var(--amber);
-    }
-    .status-dot {
-      width: 6.5px;
-      height: 6.5px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
-    .bridge-chip.is-soon .status-dot { background: var(--amber); }
-
     .icon-circle-btn {
       width: 32px;
       height: 32px;
@@ -372,7 +337,6 @@
     }
     .icon-circle-btn:hover { background: var(--surface-subtle); }
 
-    /* Row 2: Horizontal Scrollable Activity Tabs */
     .dock-row-2 {
       height: 42px;
       padding: 0 12px 6px;
@@ -417,10 +381,7 @@
     .activity-tab.is-active .activity-dot {
       background: rgba(255, 255, 255, 0.85) !important;
     }
-    .activity-count {
-      font-size: 10px;
-      opacity: 0.72;
-    }
+    .activity-count { font-size: 10px; opacity: 0.72; }
 
     /* Slide-down Mobile Search Bar */
     #mobileSearchBar {
@@ -451,7 +412,7 @@
     }
 
     /* =========================================================================
-       3. FLOATING RIGHT MAP CONTROLS RAIL (#mapControls, z-index: 80)
+       3. FLOATING RIGHT MAP CONTROLS RAIL
        ========================================================================= */
     #mapControls {
       position: fixed;
@@ -487,8 +448,7 @@
     .ctrl-sep { height: 1px; background: var(--border); margin: 0 4px; }
 
     /* =========================================================================
-       4. MOBILE COMPACT PEEK CAROUSEL (#mobileCarousel, z-index: 100)
-          & SLIM BOTTOM UTILITY BAR (#mobileBottomBar, z-index: 100)
+       4. MOBILE COMPACT PEEK CAROUSEL & 5-BUTTON BOTTOM BAR
        ========================================================================= */
     #mobileCarousel {
       position: fixed;
@@ -551,9 +511,18 @@
       text-transform: none;
       letter-spacing: 0;
     }
-    .featured-tag {
-      background: var(--surface-tint);
-      color: var(--accent);
+    .featured-tag { background: var(--surface-tint); color: var(--accent); }
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
     }
     .card-title-row {
       display: flex;
@@ -604,32 +573,32 @@
       color: var(--accent-contrast);
     }
 
-    /* Slim Bottom Utility Bar */
     #mobileBottomBar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 100;
+      z-index: 320;
       background: var(--surface);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
       padding-bottom: env(safe-area-inset-bottom);
       box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
     }
     .bottom-bar-inner {
       height: 54px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 0 4px;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 0 2px;
     }
     .bar-btn {
       border: none;
       background: transparent;
       color: var(--ink-secondary);
       font-family: var(--font-sans);
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 600;
       display: flex;
       flex-direction: column;
@@ -647,11 +616,11 @@
     .bar-label-row {
       display: inline-flex;
       align-items: center;
-      gap: 2px;
+      gap: 1px;
     }
 
     /* =========================================================================
-       5. DESKTOP FLOATING SIDEBAR (min-width: 960px, z-index: 100)
+       5. DESKTOP FLOATING SIDEBAR (min-width: 960px)
        ========================================================================= */
     #desktopSidebar {
       display: none;
@@ -659,7 +628,7 @@
       top: 16px;
       left: 16px;
       bottom: 16px;
-      width: 376px;
+      width: 392px;
       z-index: 100;
       background: var(--surface);
       backdrop-filter: blur(20px);
@@ -670,16 +639,8 @@
       flex-direction: column;
       overflow: hidden;
     }
-    .sb-header {
-      padding: 18px 18px 12px;
-      flex-shrink: 0;
-    }
-    .sb-brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .sb-header { padding: 18px 18px 12px; flex-shrink: 0; }
+    .sb-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .sb-title {
       margin: 0;
       font-family: var(--font-serif);
@@ -698,8 +659,8 @@
     }
     .sb-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      margin: 0 16px 10px;
+      grid-template-columns: repeat(5, 1fr);
+      margin: 0 14px 10px;
       padding: 3px;
       border-radius: 12px;
       background: var(--surface-subtle);
@@ -711,9 +672,9 @@
       background: transparent;
       color: var(--ink-secondary);
       font-family: var(--font-sans);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
-      padding: 7px 4px;
+      padding: 7px 2px;
       border-radius: 9px;
       cursor: pointer;
       transition: all 160ms var(--ease);
@@ -723,13 +684,7 @@
       color: var(--ink);
       box-shadow: var(--shadow-sm);
     }
-    .sb-pane {
-      display: none;
-      flex: 1;
-      flex-direction: column;
-      min-height: 0;
-      overflow: hidden;
-    }
+    .sb-pane { display: none; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; }
     .sb-pane.is-active { display: flex; }
     .sb-scroll {
       flex: 1;
@@ -742,13 +697,7 @@
     .sb-scroll::-webkit-scrollbar { width: 4px; }
     .sb-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
 
-    .sb-filter-row {
-      padding: 0 16px 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .sb-filter-row { padding: 0 16px 8px; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .sb-search {
       flex: 1;
       padding: 8px 11px;
@@ -761,13 +710,7 @@
       outline: none;
     }
     .sb-search:focus { border-color: var(--accent); }
-    .sb-cat-strip {
-      padding: 0 16px 9px;
-      display: flex;
-      gap: 5px;
-      overflow-x: auto;
-      flex-shrink: 0;
-    }
+    .sb-cat-strip { padding: 0 16px 9px; display: flex; gap: 5px; overflow-x: auto; flex-shrink: 0; }
     .sb-meta-bar {
       padding: 0 16px 7px;
       display: flex;
@@ -817,8 +760,68 @@
       overflow: hidden;
     }
 
+    /* Curated Food & Must-Try Panel */
+    .food-filter-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      flex-shrink: 0;
+    }
+    .food-chip {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .food-chip.is-active {
+      background: var(--cat-food);
+      border-color: var(--cat-food);
+      color: #FFFFFF;
+    }
+    .food-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .food-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .food-card-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .food-card-meta {
+      font-size: 11px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+    .food-card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 3px;
+    }
+
     /* =========================================================================
-       6. PORTAL POPOVERS & MODALS (direct children of <body>!)
+       6. PORTAL POPOVERS & MODALS
        ========================================================================= */
     #popoverBackdrop {
       position: fixed;
@@ -872,10 +875,7 @@
     .date-opt-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 11px; font-weight: 600; color: var(--ink-tertiary); }
     .date-opt.is-selected .date-opt-right { color: var(--accent); }
 
-    #layersMenu {
-      width: 236px;
-      padding: 12px 13px;
-    }
+    #layersMenu { width: 236px; padding: 12px 13px; }
     .menu-section-title {
       font-size: 10px;
       font-weight: 700;
@@ -898,7 +898,6 @@
     .swatch { width: 16px; height: 0; display: inline-block; flex-shrink: 0; }
     .sw-land { border-top: 2.5px solid var(--accent); }
     .sw-ferry { border-top: 2.5px dashed var(--cat-beach); }
-    .sw-trail { border-top: 2.5px dotted var(--amber); }
     .sw-border { border-top: 2px dashed var(--ink-secondary); }
 
     /* Modal Backdrop & Portal Dialogs */
@@ -919,8 +918,8 @@
       top: 50%;
       transform: translate(-50%, -50%);
       z-index: 300;
-      width: min(440px, calc(100vw - 24px));
-      max-height: min(84vh, 660px);
+      width: min(460px, calc(100vw - 24px));
+      max-height: min(85vh, 690px);
       background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -928,6 +927,11 @@
       display: none;
       flex-direction: column;
       overflow: hidden;
+    }
+    #foodModal {
+      top: calc(var(--top-dock-h) + 12px);
+      transform: translate(-50%, 0);
+      max-height: calc(100dvh - var(--top-dock-h) - var(--bottom-bar-h) - 24px - env(safe-area-inset-bottom));
     }
     .modal-dialog.is-open { display: flex; }
     .modal-header {
@@ -947,41 +951,23 @@
       color: var(--ink);
     }
     .modal-body {
-      padding: 15px 18px 18px;
+      padding: 14px 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
-    /* Info Blocks inside Modals & Sidebar */
     .info-card {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 13px;
       padding: 12px 13px;
     }
-    .info-card h4 {
-      margin: 0 0 3px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .info-card p {
-      margin: 0;
-      font-size: 11.5px;
-      line-height: 1.48;
-      color: var(--ink-secondary);
-    }
-    .bridge-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
-    .bridge-table td { padding: 6px 5px; border-bottom: 1px solid var(--border); }
-    .bridge-table tr:last-child td { border-bottom: none; }
-    .bridge-table tr.is-next { background: var(--surface-tint); font-weight: 700; color: var(--accent); }
-    .dir-pill { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 999px; }
-    .dir-out { background: rgba(192, 86, 59, 0.14); color: #C0563B; }
-    .dir-in { background: rgba(15, 92, 86, 0.14); color: var(--accent); }
+    .info-card h4 { margin: 0 0 3px; font-size: 13px; font-weight: 700; color: var(--ink); }
+    .info-card p { margin: 0; font-size: 11.5px; line-height: 1.48; color: var(--ink-secondary); }
 
-    /* Checklist rows */
+    /* Checklist */
     .progress-track { width: 100%; height: 6px; border-radius: 999px; background: var(--surface-subtle); overflow: hidden; }
     .progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 220ms var(--ease); }
     .check-group-title { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-tertiary); margin: 6px 0 4px; }
@@ -1035,7 +1021,7 @@
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-tint { background: var(--surface-tint); border-color: var(--accent); color: var(--accent); }
     .btn-danger { color: var(--danger); border-color: rgba(156, 61, 84, 0.35); }
-    .btn-sm { padding: 5px 9px; font-size: 11px; border-radius: 8px; }
+    .btn-sm { padding: 5px 10px; font-size: 11px; border-radius: 8px; }
     .w-full { width: 100%; }
 
     /* Pick Banner & Toast */
@@ -1082,9 +1068,6 @@
     }
     #toast.is-visible { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 
-    /* =========================================================================
-       7. DESKTOP BREAKPOINT (min-width: 960px)
-       ========================================================================= */
     @media (min-width: 960px) {
       #topDock, #mobileCarousel, #mobileBottomBar, #mobileSearchBar { display: none !important; }
       #desktopSidebar { display: flex; }
@@ -1105,7 +1088,7 @@
       <button id="datesTrigger" class="dates-trigger" type="button" aria-expanded="false" aria-haspopup="listbox">
         <span id="datesTriggerIcon"></span>
         <span id="datesTriggerLabel" class="dates-trigger-label">All Days</span>
-        <span id="datesTriggerCount" class="dates-trigger-count tabular">20</span>
+        <span id="datesTriggerCount" class="dates-trigger-count tabular">35</span>
         <span id="datesTriggerChev"></span>
       </button>
       <div class="dock-spacer"></div>
@@ -1117,7 +1100,7 @@
   <!-- MOBILE SLIDE-DOWN SEARCH BAR -->
   <div id="mobileSearchBar">
     <span id="mSearchIconSlot" style="display:flex;color:var(--ink-tertiary)"></span>
-    <input id="mobileSearchInput" type="text" placeholder="Search places, trails, beaches…" autocomplete="off" />
+    <input id="mobileSearchInput" type="text" placeholder="Search places, bakeries, beaches…" autocomplete="off" />
     <button id="mobileSearchClear" class="icon-circle-btn" style="width:24px;height:24px;border:none" type="button" aria-label="Clear search"></button>
   </div>
 
@@ -1131,25 +1114,25 @@
     <button id="zoomOutBtn" class="ctrl-btn" type="button" title="Zoom out" aria-label="Zoom out"></button>
   </div>
 
-  <!-- 4. MOBILE COMPACT PEEK CAROUSEL & SLIM BOTTOM BAR -->
+  <!-- 4. MOBILE COMPACT PEEK CAROUSEL & 5-BUTTON BOTTOM BAR -->
   <div id="mobileCarousel" class="no-scrollbar" aria-label="Filtered places"></div>
   <nav id="mobileBottomBar" aria-label="Primary actions">
     <div class="bottom-bar-inner">
       <button id="barCardsBtn" class="bar-btn is-active" type="button">
         <span id="barCardsIcon"></span>
-        <span class="bar-label-row"><span id="barCardsLabel" class="tabular">Cards (20)</span><span id="barCardsChev"></span></span>
+        <span class="bar-label-row"><span id="barCardsLabel" class="tabular">Cards (35)</span><span id="barCardsChev"></span></span>
       </button>
-      <button id="barBridgesBtn" class="bar-btn" type="button">
-        <span id="barBridgesIcon"></span>
+      <button id="barFoodBtn" class="bar-btn" type="button">
+        <span id="barFoodIcon"></span>
+        <span>Food</span>
+      </button>
+      <button id="barTipsBtn" class="bar-btn" type="button">
+        <span id="barTipsIcon"></span>
         <span>Tips</span>
       </button>
       <button id="barChecklistBtn" class="bar-btn" type="button">
         <span id="barChecklistIcon"></span>
-        <span id="barChecklistLabel" class="tabular">Checklist 0/14</span>
-      </button>
-      <button id="barChecklistBtn" class="bar-btn" type="button">
-        <span id="barChecklistIcon"></span>
-        <span id="barChecklistLabel" class="tabular">Checklist 0/13</span>
+        <span id="barChecklistLabel" class="tabular">List 0/14</span>
       </button>
       <button id="barAddPinBtn" class="bar-btn" type="button">
         <span id="barAddPinIcon"></span>
@@ -1166,20 +1149,19 @@
           <h1 id="brandResetDesktop" class="sb-title">SXM</h1>
           <div class="sb-subtitle tabular">Dec 21–29, 2026</div>
         </div>
-        <div style="display:flex;align-items:center;gap:6px">
-          <button id="themeBtnDesktop" class="icon-circle-btn" type="button" aria-label="Toggle theme"></button>
-        </div>
+        <button id="themeBtnDesktop" class="icon-circle-btn" type="button" aria-label="Toggle theme"></button>
       </div>
     </div>
 
     <div class="sb-tabs" role="tablist">
       <button class="sb-tab is-active" data-sb-tab="explore" type="button">Explore</button>
-      <button class="sb-tab" data-sb-tab="bridges" type="button">Tips</button>
+      <button class="sb-tab" data-sb-tab="food" type="button">Food</button>
+      <button class="sb-tab" data-sb-tab="tips" type="button">Tips</button>
       <button class="sb-tab" data-sb-tab="checklist" type="button">Checklist</button>
       <button class="sb-tab" data-sb-tab="addpin" type="button">Add Pin</button>
     </div>
 
-    <!-- Desktop Explore Pane -->
+    <!-- Explore Pane -->
     <div id="sb-explore" class="sb-pane is-active">
       <div class="sb-filter-row">
         <input id="desktopSearchInput" class="sb-search" type="text" placeholder="Search places…" autocomplete="off" />
@@ -1191,23 +1173,28 @@
       </div>
       <div id="activityTabsDesktop" class="sb-cat-strip no-scrollbar"></div>
       <div class="sb-meta-bar">
-        <span id="sbMetaText" class="tabular">20 stops · All Days</span>
+        <span id="sbMetaText" class="tabular">35 stops · All Days</span>
         <button id="sbResetBtn" class="clear-chip" type="button" style="display:none">Reset</button>
       </div>
       <div id="desktopList" class="sb-scroll"></div>
     </div>
 
-    <!-- Desktop Bridges Pane -->
-    <div id="sb-bridges" class="sb-pane">
-      <div id="desktopBridgesContent" class="sb-scroll"></div>
+    <!-- Food & Must-Try Pane -->
+    <div id="sb-food" class="sb-pane">
+      <div id="desktopFoodContent" class="sb-scroll"></div>
     </div>
 
-    <!-- Desktop Checklist Pane -->
+    <!-- Tips Pane -->
+    <div id="sb-tips" class="sb-pane">
+      <div id="desktopTipsContent" class="sb-scroll"></div>
+    </div>
+
+    <!-- Checklist Pane -->
     <div id="sb-checklist" class="sb-pane">
       <div id="desktopChecklistContent" class="sb-scroll"></div>
     </div>
 
-    <!-- Desktop Add Pin Pane -->
+    <!-- Add Pin Pane -->
     <div id="sb-addpin" class="sb-pane">
       <div id="desktopAddPinContent" class="sb-scroll"></div>
     </div>
@@ -1219,9 +1206,8 @@
     <button id="cancelPickBtn" class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:inherit;border:none" type="button">Cancel</button>
   </div>
 
-  <!-- 6. PORTAL POPOVERS & BACKDROPS (DIRECT CHILDREN OF <body>) -->
+  <!-- 6. PORTAL POPOVERS & BACKDROPS -->
   <div id="popoverBackdrop"></div>
-
   <div id="datesMenu" role="listbox" aria-label="Select date"></div>
 
   <div id="layersMenu" role="dialog" aria-label="Map layers and basemap">
@@ -1234,8 +1220,7 @@
     <div style="height:1px;background:var(--border);margin:8px 0"></div>
     <div class="menu-section-title">Overlays</div>
     <label class="layer-row"><input id="ovLand" type="checkbox" checked /><span class="swatch sw-land"></span>Land Routes</label>
-    <label class="layer-row"><input id="ovFerry" type="checkbox" checked /><span class="swatch sw-ferry"></span>Ferry Line</label>
-    <label class="layer-row"><input id="ovTrail" type="checkbox" checked /><span class="swatch sw-trail"></span>Trail Corridors</label>
+    <label class="layer-row"><input id="ovFerry" type="checkbox" checked /><span class="swatch sw-ferry"></span>Boat / Ferry Lines</label>
     <label class="layer-row"><input id="ovBorder" type="checkbox" checked /><span class="swatch sw-border"></span>Border Guide</label>
   </div>
 
@@ -1250,12 +1235,20 @@
     <div id="detailModalBody" class="modal-body"></div>
   </div>
 
-  <div id="bridgesModal" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="bridgesModalTitle">
+  <div id="foodModal" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="foodModalTitle">
     <div class="modal-header">
-      <h2 id="bridgesModalTitle" class="modal-title">Trip Tips</h2>
+      <h2 id="foodModalTitle" class="modal-title">Food &amp; Must-Try</h2>
       <button class="icon-circle-btn" data-close-modal type="button" aria-label="Close"></button>
     </div>
-    <div id="bridgesModalBody" class="modal-body"></div>
+    <div id="foodModalBody" class="modal-body"></div>
+  </div>
+
+  <div id="tipsModal" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="tipsModalTitle">
+    <div class="modal-header">
+      <h2 id="tipsModalTitle" class="modal-title">Trip Tips</h2>
+      <button class="icon-circle-btn" data-close-modal type="button" aria-label="Close"></button>
+    </div>
+    <div id="tipsModalBody" class="modal-body"></div>
   </div>
 
   <div id="checklistModal" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="checklistModalTitle">
@@ -1274,7 +1267,6 @@
     <div id="addPinModalBody" class="modal-body"></div>
   </div>
 
-  <!-- TOAST -->
   <div id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1282,143 +1274,156 @@
       'use strict';
 
       // =========================================================================
-      // SAFE STORAGE & ESCAPING
+      // SAFE STORAGE & HELPERS
       // =========================================================================
       const LS = {
-        theme: 'sxm_atlas_theme_v3',
-        pins: 'sxm_atlas_pins_v3',
-        checklist: 'sxm_atlas_checklist_v3'
+        theme: 'sxm_atlas_theme_v2',
+        pins: 'sxm_atlas_custom_pins_v2',
+        checklist: 'sxm_atlas_checklist_v2'
       };
       const store = {
-        get(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } },
-        set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+        get(key, fallback) {
+          try {
+            const raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+          } catch { return fallback; }
+        },
+        set(key, val) {
+          try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+        }
       };
-      const esc = s => String(s == null ? '' : s)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 
       // =========================================================================
-      // CRISP INLINE LUCIDE-STYLE SVGs (ZERO RAW EMOJIS)
+      // ICONS
       // =========================================================================
       const SVG = {
-        cal: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
-        chevDown: '<svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
-        chevUp: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>',
-        check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
-        sun: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
-        moon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
-        search: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
-        layers: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
-        fit: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>',
-        plus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
-        minus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>',
-        x: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
-        cards: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><line x1="7" y1="10" x2="13" y2="10"/><line x1="7" y1="14" x2="17" y2="14"/></svg>',
-        tips: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
-        listCheck: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
-        pinPlus: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><line x1="12" y1="7" x2="12" y2="13"/><line x1="9" y1="10" x2="15" y2="10"/></svg>',
-        star: '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
-        phone: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
-        external: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
-        crosshair: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>',
-        trash: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>'
+        cal: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+        chevDown: '<svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
+        chevUp: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>',
+        check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+        sun: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+        moon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+        search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+        x: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+        layers: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+        fit: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>',
+        plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+        minus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+        cards: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+        food: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
+        tips: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+        listCheck: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+        pinPlus: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+        crosshair: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>',
+        external: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+        phone: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+        trash: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>',
+        star: '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
       };
 
       const CATS = {
-        stay:     { label: 'Stay',     color: '#3B4252', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>' },
-        dive:     { label: 'Dive',     color: '#0F6A62', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M5 13c0 4 3.1 8 7 8s7-4 7-8"/></svg>' },
-        hike:     { label: 'Hike',     color: '#C0563B', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l6-11 4 6 3-4 5 9z"/></svg>' },
-        zipline:  { label: 'Zipline',  color: '#B46914', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l18 7M11 9.5v5l-2 4.5M11 14.5l3 4.5"/></svg>' },
-        beach:    { label: 'Beach',    color: '#1D6FA5', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0M2 10c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0"/></svg>' },
-        food:     { label: 'Food',     color: '#9C3D54', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 10v11M17 3v18M17 3c2 1.5 3 4 3 7h-3"/></svg>' },
-        explore:  { label: 'Explore',  color: '#5B4B8A', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>' },
-        activity: { label: 'Activity', color: '#2F7D6D', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>' }
+        stay:     { label: 'Stay',     color: '#3B4252', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>' },
+        dive:     { label: 'Dive',     color: '#0F6A62', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="5" r="2"/><path d="M12 7v13M6 14c0 4 3 6 6 6s6-2 6-6"/></svg>' },
+        hike:     { label: 'Hike',     color: '#C0563B', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 19l6-10 4 6 3-4 5 8H3z"/></svg>' },
+        zipline:  { label: 'Zipline',  color: '#B46914', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="14"/><circle cx="11" cy="10" r="2"/><path d="M11 12v5l-2 3m2-3 2 3"/></svg>' },
+        beach:    { label: 'Beach',    color: '#1D6FA5', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 16c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M12 4a5 5 0 0 1 5 5H7a5 5 0 0 1 5-5z"/></svg>' },
+        food:     { label: 'Food',     color: '#9C3D54', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 3v18M11 3v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3M17 3v18"/></svg>' },
+        explore:  { label: 'Explore',  color: '#5B4B8A', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><polygon points="10 10 16 8 14 14 8 16 10 10"/></svg>' },
+        activity: { label: 'Activity', color: '#2F7D6D', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 17l4-4 4 4 8-8"/></svg>' }
       };
 
       const DAYS_META = [
-        { id: 'all', short: 'All Days',        full: 'All Days · Dec 21–29',         theme: 'Full island atlas' },
-        { id: '21',  short: 'Dec 21',          full: 'Mon, Dec 21',                  theme: 'Arrival & Check-in' },
-        { id: '22',  short: 'Dec 22',          full: 'Tue, Dec 22',                  theme: 'West & French Capital' },
-        { id: '23',  short: 'Dec 23 ★',        full: 'Wed, Dec 23 · Dive Day',       theme: 'Dive Day' },
-        { id: '24',  short: 'Dec 24',          full: 'Thu, Dec 24',                  theme: 'Loterie & Views' },
-        { id: '25',  short: 'Dec 25',          full: 'Fri, Dec 25',                  theme: 'Orient & Pinel' },
-        { id: '26',  short: 'Dec 26',          full: 'Sat, Dec 26',                  theme: "Friar's Bay & Town" },
-        { id: '27',  short: 'Dec 27',          full: 'Sun, Dec 27',                  theme: 'Island Hikes' },
-        { id: '28',  short: 'Dec 28',          full: 'Mon, Dec 28',                  theme: 'Zipline & Lagoon' },
-        { id: '29',  short: 'Dec 29',          full: 'Tue, Dec 29',                  theme: 'Final Morning' }
+        { id: 'all', short: 'All Days',  full: 'All Days',         theme: 'Dec 21–29 full itinerary' },
+        { id: '21',  short: 'Mon, Dec 21', full: 'Mon, Dec 21',    theme: 'Rainforest Adventure & Creole Rock' },
+        { id: '22',  short: 'Tue, Dec 22', full: 'Tue, Dec 22',    theme: 'Loterie Farm, Marigot & Tintamarre' },
+        { id: '23',  short: 'Wed, Dec 23', full: 'Wed, Dec 23',    theme: 'Confirmed 2-Tank Morning Dive' },
+        { id: '24',  short: 'Thu, Dec 24', full: 'Thu, Dec 24',    theme: 'Pic Paradis, Creole Rock & Tintamarre' },
+        { id: '25',  short: 'Fri, Dec 25', full: 'Fri, Dec 25',    theme: 'Orient Bay, Pinel & Rhino Tours' },
+        { id: '26',  short: 'Sat, Dec 26', full: 'Sat, Dec 26',    theme: 'Friar’s Bay, Rhino Tours & eFoil' },
+        { id: '27',  short: 'Sun, Dec 27', full: 'Sun, Dec 27',    theme: 'Parotte Ville, Petites Cayes & Guana Bay' },
+        { id: '28',  short: 'Mon, Dec 28', full: 'Mon, Dec 28',    theme: 'Mullet Bay & eFoil Riders' },
+        { id: '29',  short: 'Tue, Dec 29', full: 'Tue, Dec 29',    theme: 'Philipsburg & Departure' }
       ];
 
       // =========================================================================
-      // EXACT 20 PUBLIC-SAFE STOPS (ZERO SABA, ZERO PRIVATE IDS/ADDRESSES)
+      // ALL PUBLIC-SAFE STOPS (ZERO SABA, ZERO PRIVATE IDS, NO DA SWEET TOOTH,
+      // NO RAINBOW CAFÉ) + ALL 12 HIGHLY RATED (4.4+) FOOD & MUST-TRY SPOTS
       // =========================================================================
       const BASE_STOPS = [
-        { id:'maho-base', name:'Maho Area Base', cat:'stay', lat:18.044, lng:-63.116, days:['21','22','23','24','25','26','27','28'], tag:'Base Dec 20–28', note:'Convenient west-side base near Maho Reef (~17 min drive to Simpson Bay Resort Marina outside bridge openings). Confirm Dec 28–Jan 1 lodging early.' },
-        { id:'dive-adventures', name:'Dive Adventures (Aqua Mania)', cat:'dive', lat:18.03080, lng:-63.09536, days:['21','23'], featured:true, tag:'Dec 23 · 8:15 AM', address:'37 Billy Folly Rd, Simpson Bay Resort Marina', phone:'+1-721-544-2640', hours:'Dive shop Sun–Fri 8:00 AM–5:00 PM; desk daily ~8:00 AM–5:00 PM', note:'Two-tank morning boat dive Wed, Dec 23 (8:15 AM check-in, ~9:00 AM departure). Target sites: HMS Proselyte + The Maze or Fish Bowl (conditions permitting). Optional Mon Dec 21 stop-in to confirm gear. U.S. support line: +1-321-422-7037. Leave Maho ~7:40 AM to clear Simpson Bay Bridge before 8:30 AM.' },
+        // Core Trip Stops
+        { id:'maho-base', name:'Simpson Bay / Maho Area Base', cat:'stay', lat:18.0440, lng:-63.1160, days:['21','22','23','24','25','26','27','28'], tag:'Base Dec 21–28', note:'Convenient west-side base near Maho Reef & Simpson Bay (~15–17 min drive to Simpson Bay Resort Marina outside bridge openings).' },
+        { id:'dive-adventures', name:'Dive Adventures (Aqua Mania)', cat:'dive', lat:18.03080, lng:-63.09536, days:['21','23'], featured:true, tag:'Dec 23 · 8:15 AM', address:'37 Billy Folly Rd, Simpson Bay Resort Marina', phone:'+1-721-544-2640', hours:'Dive shop Sun–Fri 8:00 AM–5:00 PM', note:'Confirmed 2-tank morning boat dive Wed, Dec 23 (8:15 AM check-in, ~9:00 AM departure). Target sites: HMS Proselyte + The Maze or Fish Bowl (conditions permitting). Leave base ~7:40 AM to clear Simpson Bay Bridge before 8:30 AM.' },
         { id:'maho-beach', name:'Maho Beach', cat:'beach', lat:18.04005, lng:-63.12088, days:['21','24'], hours:'Open daily (best plane-spotting midday)', note:'Runway-end beach beside Princess Juliana International Airport. Stand well clear of direct jet blast behind fence markings.' },
-        { id:'mullet-bay', name:'Mullet Bay Beach', cat:'beach', lat:18.04605, lng:-63.12599, days:['22','28'], hours:'Open daily', note:'Wide golden-sand bay minutes from Maho with calm turquoise surf. Arrive before 10:30 AM for easier parking.' },
-        { id:'smy-club', name:'Sint Maarten Yacht Club', cat:'food', lat:18.03550, lng:-63.09369, days:['21','24'], address:'90 Welfare Rd, Simpson Bay', note:'Waterfront terrace directly beside Simpson Bay Bridge—ideal sunset spot to watch yachts pass through drawbridge openings.' },
-        { id:'toppers-rhum', name:"Topper's Rhum Distillery", cat:'food', lat:18.03154, lng:-63.08723, days:['22'], address:'60 Welfare Rd, Cole Bay', note:'Rum tasting tours, gelato pairings, and bar just east of Simpson Bay Bridge. Check tour schedule before heading over.' },
-        { id:'efoil-riders', name:'eFoil Riders SXM', cat:'activity', lat:18.03775, lng:-63.09494, days:['26','28'], address:'20 Airport Rd, Palapa Marina, Simpson Bay', note:'Electric hydrofoil surfboard lessons inside the calm waters of Simpson Bay Lagoon.' },
+        { id:'mullet-bay', name:'Mullet Bay Beach', cat:'beach', lat:18.04605, lng:-63.12599, days:['22','28'], hours:'Open daily', note:'Wide golden-sand bay minutes from Maho with calm turquoise surf. Great easy shore snorkel along rocky edges when calm.' },
+        { id:'rainforest-adventure', name:'Rainforest Adventure (Rockland Estate)', cat:'zipline', lat:18.04140, lng:-63.06462, days:['21','29'], address:'59 L.B. Scott Rd, Philipsburg', hours:'Maps lists 8:00 AM–4:00 PM; rides typically 11:00 AM–4:00 PM', note:'Flying Dutchman zipline, Sentry Hill Zip, Schooner Ride, Sky Explorer chairlift, and museum. Closed-toe shoes required. Arrive early to beat cruise queues.' },
+        { id:'loterie-farm', name:'Loterie Farm', cat:'zipline', lat:18.07847, lng:-63.06238, days:['22'], address:'Rue du Pic Paradis, Saint-Martin', phone:'+590 690 28 84 66', hours:'Daily 9:00 AM–5:00 PM', note:'135-acre sanctuary with rainforest hikes and treetop ziplining (Fly Zone Extreme: 10 AM, 12 PM, 2 PM; closed-toe shoes required).' },
+        { id:'efoil-riders', name:'eFoil Riders Electric Watersports Hub SXM', cat:'activity', lat:18.03775, lng:-63.09494, days:['26','28'], address:'20 Airport Rd, Palapa Marina, Simpson Bay', hours:'Mon–Fri 9:00 AM–6:00 PM; Sat–Sun 11:00 AM–4:00 PM', note:'Electric hydrofoil surfboard lessons inside the calm waters of Simpson Bay Lagoon (~$145 beginner 60-min lesson; rentals available for experienced riders).' },
         { id:'fort-st-louis', name:'Fort St. Louis', cat:'explore', lat:18.07079, lng:-63.08558, days:['22'], address:'Marigot, Saint-Martin', note:'18th-century stone fort overlooking Marigot Bay. Short stair climb for sweeping views of the lagoon and Anguilla.' },
-        { id:'marigot-market', name:'Marigot Market', cat:'food', lat:18.06784, lng:-63.08594, days:['22'], address:'Waterfront Blvd, Marigot, Saint-Martin', note:'Open-air harbor market with island spices, produce, crafts, and nearby French boulangeries. Liveliest in the morning.' },
+        { id:'marigot-market', name:'Marigot Market', cat:'explore', lat:18.06784, lng:-63.08594, days:['22'], address:'Waterfront Blvd, Marigot, Saint-Martin', note:'Open-air harbor market with island spices, produce, crafts, and nearby French bakeries. Liveliest in the morning.' },
         { id:'friars-bay', name:"Friar’s Bay Beach", cat:'beach', lat:18.09353, lng:-63.07501, days:['26'], address:'Baie des Pères, Saint-Martin', note:'Sheltered west-facing French-side cove with relaxed beach bars and warm late-afternoon light.' },
-        { id:'lolos-grand-case', name:'Grand Case LoLos', cat:'food', lat:18.10338, lng:-63.05537, days:['22','25'], address:'6 Boulevard de Grand Case, Saint-Martin', note:'Open-air waterfront grill shacks serving ribs, mahi-mahi, johnny cakes, and plantains. Go around sunset before peak queues.' },
-        { id:'loterie-farm', name:'Loterie Farm', cat:'zipline', lat:18.07847, lng:-63.06238, days:['24'], address:'Rue du Pic Paradis, Saint-Martin', phone:'+590 690 28 84 66', hours:'Daily 9:00 AM–5:00 PM (confirm weekday hikes)', note:'135-acre sanctuary with rainforest hikes and treetop ziplining. Fly Zone Extreme (€85 + 5% tax; 10 AM, 12 PM, 2 PM; ~1.5–2 hrs; min 1.40 m, 55–100 kg). Self-guided trails ~€10. Season-opening Jungle Pool Party is Sat, Dec 26. Watch for Jack Spaniard wasps.' },
-        { id:'pic-paradis', name:'Pic Paradis', cat:'hike', lat:18.07764, lng:-63.05082, days:['24','27'], address:'Pic Paradis Rd, Saint-Martin', note:'Highest peak on the island (424 m / ~1,391 ft) with panoramic views over Orient Bay, Tintamarre, and St. Barts. You can drive most of the rough road, park below the private sign, and hike 10–20 min on rocky footing—watch for wandering cattle on the road.' },
+        { id:'lolos-grand-case', name:'Grand Case LoLos', cat:'food', foodSub:'Dinner', lat:18.10338, lng:-63.05537, days:['22','25'], address:'6 Boulevard de Grand Case, Saint-Martin', note:'Open-air waterfront grill shacks serving ribs, mahi-mahi, johnny cakes, and plantains. Go around sunset before peak queues.' },
+        { id:'pic-paradis', name:'Pic Paradis', cat:'hike', lat:18.07764, lng:-63.05082, days:['24','27'], address:'Pic Paradis Rd, Saint-Martin', note:'Highest peak on the island (424 m / ~1,391 ft) with panoramic views over Orient Bay, Tintamarre, and St. Barts.' },
         { id:'orient-beach', name:'Orient Beach', cat:'beach', lat:18.08753, lng:-63.01972, days:['25'], address:'Avenue des Plages, Orient Bay, Saint-Martin', note:'Long breezy Atlantic stretch lined with beach clubs, loungers, and watersports.' },
-        { id:'pinel-ferry', name:'Cul de Sac Pier (Pinel Ferry)', cat:'activity', lat:18.10531, lng:-63.02519, days:['25'], address:'Rue de Cul de Sac, Saint-Martin', note:'Shuttle pier for the ~5–10 min boat crossing to Îlet de Pinel. Arrive earlier for smoother morning boarding.' },
+        { id:'pinel-ferry', name:'Cul de Sac Pier (Pinel Ferry)', cat:'activity', lat:18.10531, lng:-63.02519, days:['25'], address:'Rue de Cul de Sac, Saint-Martin', hours:'Daily ~9:30 AM–5:00 PM', note:'Shuttle pier for the ~5–10 min boat crossing to Îlet de Pinel. Bring small cash.' },
         { id:'pinel-island', name:'Îlet de Pinel', cat:'beach', lat:18.1058, lng:-63.0155, days:['25'], address:'Cul de Sac Channel, Saint-Martin', note:'Picturesque offshore cay with calm shallow water, casual beachfront bars, snorkeling, and a short hill path to the breezy windward side.' },
-        { id:'petites-cayes', name:'Petites Cayes (Froussards Trail)', cat:'hike', lat:18.12425, lng:-63.02581, days:['27'], address:'Sentier des Froussards, Anse Marcel, Saint-Martin', note:'Secluded white-sand cove along the 4.5 km (~3 hr) Sentier des Froussards coastal trail between Anse Marcel and Grandes Cayes. Very little shade and sparse trail markers—pack plenty of water, sturdy shoes, sun protection, and an offline map.' },
-        { id:'rainforest-adventure', name:'Rainforest Adventure (Rockland Estate)', cat:'zipline', lat:18.04140, lng:-63.06462, days:['28','29'], address:'59 L.B. Scott Rd, Philipsburg', hours:'Maps lists 8:00 AM–4:00 PM; rides typically 11:00 AM–4:00 PM', note:'Flying Dutchman zipline, Sentry Hill Zip, Schooner Ride, Sky Explorer chairlift, and museum (~$59–$159). Closed-toe shoes required (Sentry Hill limits: 52–80 in, 100–275 lb). Go early on cruise days to beat long unshaded summit queues.' },
+        { id:'petites-cayes', name:'Petites Cayes (Froussards Trail)', cat:'hike', lat:18.12425, lng:-63.02581, days:['27'], address:'Sentier des Froussards, Anse Marcel, Saint-Martin', note:'Secluded white-sand cove along the 4.5 km (~3 hr) coastal trail. Very little shade—pack plenty of water, sturdy shoes, and an offline map.' },
         { id:'philipsburg-boardwalk', name:'Philipsburg Boardwalk', cat:'explore', lat:18.02349, lng:-63.04666, days:['26','29'], address:'Great Bay, Philipsburg', note:'Walkable mile-long Great Bay beachfront promenade with cafes, beach bars, and duty-free shops along Front Street.' },
-        { id:'guana-bay-trail', name:'Guana Bay – Devil’s Cupper Trailhead', cat:'hike', lat:18.01601, lng:-63.03018, days:['27'], address:'Pelican Rd, Sint Maarten', note:'Rugged Dutch-side coastal out-and-back hike with steep short climbs, ocean cliffs, and natural pools near Point Blanche. Virtually no shade; bring sturdy shoes and water shoes if stepping near rocks (sea urchins common).' }
+        { id:'guana-bay-trail', name:'Guana Bay – Devil’s Cupper Trailhead', cat:'hike', lat:18.01601, lng:-63.03018, days:['27'], address:'Pelican Rd, Sint Maarten', note:'Rugged Dutch-side coastal out-and-back hike with steep climbs, ocean cliffs, and natural pools. Bring sturdy shoes and water shoes.' },
+        { id:'parotte-ville', name:'Parotte Ville Bird Park', cat:'explore', lat:18.0518, lng:-63.0352, days:['27'], address:'Bishop Hill Rd., Belvedere', hours:'Daily 9:30 AM–4:30 PM', note:'Walk-through bird sanctuary and heritage museum. Birds are most active in the morning.' },
+        { id:'creole-rock', name:'Creole Rock', cat:'activity', lat:18.1172, lng:-63.0558, days:['21','24'], address:'Off Grand-Case Bay, Saint-Martin', note:'Protected rocky islet off Grand-Case with calm, shallow reefs and tropical fish—ideal for snorkeling via boat or tour (no landing allowed).' },
+        { id:'tintamarre', name:'Tintamarre Island', cat:'activity', lat:18.1200, lng:-62.9788, days:['22','24'], address:'Northeast Offshore Reserve, Saint-Martin', note:'Uninhabited Nature Reserve islet reachable by boat/catamaran. Known for red cliffs, clear water, and sea-turtle sightings over seagrass beds. No shore facilities.' },
+        { id:'rhino-tours', name:'Rhino Mini-Speed Boat Snorkeling Tours SXM', cat:'activity', lat:18.0326, lng:-63.0888, days:['25','26'], address:'58 Welfare Rd, Cole Bay', hours:'~3-hr tours; check-in 10:00 AM or 1:00 PM', note:'Self-drive mini-speedboat + guided snorkeling adventure departing Cole Bay. Confirm holiday hours before booking.' },
+
+        // NEW — 12 VERIFIED 4.4+ STAR FOOD & MUST-TRY SPOTS
+        { id:'cup-of-joy', name:'Cup of Joy', cat:'food', foodSub:'Coffee', mustTry:true, rating:4.9, reviews:59, lat:18.0334, lng:-63.0846, days:['21','22','24','25','26','27','28'], address:'69 Welfare Rd, Cole Bay', hours:'Mon–Sat 7:00 AM–3:00 PM (closed Sun)', note:'Specialty coffee, fresh pastries, creative breakfast/lunch.' },
+        { id:'la-sucriere', name:'La Sucriere', cat:'food', foodSub:'Bakery & Crêpes', mustTry:true, rating:4.6, reviews:983, lat:18.0379, lng:-63.0933, days:['21','22','23','24','25','26','27','28'], address:'130 Welfare Rd, Simpson Bay', hours:'Mon–Sat 6:00 AM–7:00 PM, Sun 6:00 AM–6:00 PM', note:'Classic French bakery, croissants, baguettes, quiches, espresso.' },
+        { id:'cafe-atlantico', name:'Cafe Atlantico', cat:'food', foodSub:'Bakery & Crêpes', mustTry:true, rating:4.5, reviews:321, lat:18.0391, lng:-63.1008, days:['21','23','24','25','26','27','28'], address:'51 Airport Rd, Simpson Bay', hours:'Mon 6:30 AM–2:00 PM, Wed–Sat 7:00 AM–2:00 PM, Sun 6:30 AM–1:00 PM (closed Tue)', note:'French-inspired café, crêpes, croissant sandwiches, veg options.' },
+        { id:'croissant-royal', name:'Croissant Royal', cat:'food', foodSub:'Bakery & Crêpes', mustTry:true, rating:4.5, reviews:250, lat:18.0653, lng:-63.0872, days:['22','24','26'], address:'Marina Port Royal, Rue Low Town, Marigot', hours:'Verify locally', note:'Waterfront lagoon bakery, croissants, crêpes, lattes.' },
+        { id:'zee-best-breakfast', name:'Zee Best Breakfast & Lunch', cat:'food', foodSub:'Bakery & Crêpes', mustTry:true, rating:4.4, reviews:607, lat:18.0365, lng:-63.0924, days:['21','22','24','25','26','27','28'], address:'Welfare Rd, Simpson Bay', hours:'Daily 7:30 AM–2:00 PM', note:'Sit-down French bakery staples, crêpes, omelettes, European coffee.' },
+        { id:'zee-best-bakeshop', name:'Zee Best Bakeshop', cat:'food', foodSub:'Bakery & Crêpes', mustTry:true, rating:4.4, reviews:169, lat:18.0384, lng:-63.0972, days:['21','22','23','24','25','26','27','28'], address:'100 Airport Rd, Simpson Bay', hours:'Daily 7:00 AM–4:00 PM', note:'Grab-and-go sister bakery for pastries and breads.' },
+        { id:'rendez-vous-lounge', name:'Rendez Vous Lounge', cat:'food', foodSub:'Bakery & Crêpes', mustTry:true, rating:4.4, reviews:155, lat:18.0512, lng:-63.1292, days:['21','22','24','25','26','27','28'], address:'Porto Cupecoy, 182 Rhine Rd', hours:'Mon–Wed 8:00 AM–9:30 PM, Thu & Sun 8:00 AM–5:00 PM, Fri 8:00 AM–10:00 PM, Sat 24 hrs', note:'Terrace café with crêpes, waffles, pancakes, ice cream, cappuccino.' },
+        { id:'auberge-gourmande', name:"Restaurant L'Auberge Gourmande", cat:'food', foodSub:'Dinner', mustTry:true, rating:4.9, reviews:448, lat:18.1027, lng:-63.0561, days:['22','24','25','26','27'], address:'Bd de Grande Case, Grand-Case', hours:'Tue–Sun 5:45 PM–10:00 PM (closed Mon)', note:'Top-rated Grand-Case French fine dining.' },
+        { id:'le-pressoir', name:'Le Pressoir', cat:'food', foodSub:'Dinner', mustTry:true, rating:4.8, reviews:507, lat:18.1018, lng:-63.0569, days:['21','22','24','25','26','28'], address:'32 Bd de Grande Case, Grand-Case', hours:'Mon–Sat 5:00 PM–11:00 PM (closed Sun)', note:'Acclaimed Grand-Case dinner destination.' },
+        { id:'le-cottage', name:'Le Cottage', cat:'food', foodSub:'Dinner', mustTry:true, rating:4.8, reviews:365, lat:18.1038, lng:-63.0550, days:['21','22','24','25','26','28'], address:'97 Bd de Grande Case, Grand-Case', hours:'Mon–Sat 6:00 PM–10:00 PM (closed Sun)', note:'Classic French dining in Grand-Case.' },
+        { id:'la-villa-restaurant', name:'La Villa Restaurant', cat:'food', foodSub:'Dinner', mustTry:true, rating:4.7, reviews:602, lat:18.1035, lng:-63.0552, days:['21','22','24','25','26','27','28'], address:'93 Bd de Grande Case, Grand-Case', hours:'Mon–Tue & Thu–Sun 5:00 PM–10:00 PM (closed Wed)', note:'Popular Grand-Case dinner spot.' },
+        { id:'bistrot-caraibes', name:'Bistrot Caraïbes', cat:'food', foodSub:'Dinner', mustTry:true, rating:4.7, reviews:455, lat:18.1031, lng:-63.0556, days:['21','22','24','25','26','27','28'], address:'81 Boulevard de Grand Case, Grand-Case', hours:'Daily 6:00 PM–10:00 PM', note:'Classic French-Caribbean cuisine on the Grand-Case strip.' }
       ];
 
       const STOP_MAP = Object.fromEntries(BASE_STOPS.map(s => [s.id, s]));
 
       const LAND_ROUTES = [
-        { day: '21', ids: ['maho-base', 'maho-beach', 'dive-adventures', 'smy-club'] },
-        { day: '22', ids: ['maho-base', 'mullet-bay', 'fort-st-louis', 'marigot-market', 'toppers-rhum', 'lolos-grand-case'] },
+        { day: '21', ids: ['maho-base', 'maho-beach', 'rainforest-adventure'] },
+        { day: '22', ids: ['maho-base', 'mullet-bay', 'fort-st-louis', 'marigot-market', 'loterie-farm', 'lolos-grand-case'] },
         { day: '23', ids: ['maho-base', 'dive-adventures'] },
-        { day: '24', ids: ['maho-base', 'loterie-farm', 'pic-paradis', 'smy-club'] },
-        { day: '25', ids: ['maho-base', 'orient-beach', 'pinel-ferry', 'lolos-grand-case'] },
-        { day: '26', ids: ['maho-base', 'friars-bay', 'philipsburg-boardwalk', 'efoil-riders'] },
-        { day: '27', ids: ['maho-base', 'pic-paradis', 'petites-cayes', 'guana-bay-trail'] },
-        { day: '28', ids: ['maho-base', 'mullet-bay', 'rainforest-adventure', 'efoil-riders'] },
+        { day: '24', ids: ['maho-base', 'pic-paradis', 'maho-beach'] },
+        { day: '25', ids: ['maho-base', 'rhino-tours', 'orient-beach', 'pinel-ferry', 'lolos-grand-case'] },
+        { day: '26', ids: ['maho-base', 'rhino-tours', 'friars-bay', 'philipsburg-boardwalk', 'efoil-riders'] },
+        { day: '27', ids: ['maho-base', 'pic-paradis', 'parotte-ville', 'petites-cayes', 'guana-bay-trail'] },
+        { day: '28', ids: ['maho-base', 'mullet-bay', 'efoil-riders'] },
         { day: '29', ids: ['rainforest-adventure', 'philipsburg-boardwalk'] }
       ];
 
-      const FERRY_LINE = [[18.10531, -63.02519], [18.1058, -63.0155]];
-      const TRAIL_CORRIDORS = [
-        { label: 'Loterie Farm ↔ Pic Paradis', coords: [[18.07847, -63.06238], [18.07764, -63.05082]] },
-        { label: 'Sentier des Froussards (Anse Marcel → Petites Cayes → Grandes Cayes)', coords: [[18.1112, -63.0405], [18.12425, -63.02581], [18.1202, -63.0195]] },
-        { label: 'Guana Bay – Point Blanche Headland', coords: [[18.01601, -63.03018], [18.0124, -63.0318], [18.0092, -63.0334]] }
+      const BOAT_ROUTES = [
+        { coords: [[18.10531, -63.02519], [18.1058, -63.0155]], label: 'Îlet de Pinel', labelPos: [18.1085, -63.014] },
+        { coords: [[18.10338, -63.05537], [18.1172, -63.0558]], label: 'Creole Rock', labelPos: [18.1205, -63.0558] },
+        { coords: [[18.10531, -63.02519], [18.1200, -62.9788]], label: 'Tintamarre', labelPos: [18.1235, -62.9788] }
       ];
       const BORDER_GUIDE = [[18.0535, -63.1335], [18.0525, -63.0815], [18.0630, -63.0210], [18.0550, -63.0085]];
 
-      const BRIDGE_TIMES = [
-        { h: 8,  m: 30, label: '8:30 AM',  dir: 'Outbound' },
-        { h: 9,  m: 30, label: '9:30 AM',  dir: 'Inbound' },
-        { h: 10, m: 30, label: '10:30 AM', dir: 'Outbound' },
-        { h: 11, m: 30, label: '11:30 AM', dir: 'Inbound' },
-        { h: 14, m: 0,  label: '2:00 PM',  dir: 'Inbound' },
-        { h: 15, m: 0,  label: '3:00 PM',  dir: 'Outbound' },
-        { h: 17, m: 0,  label: '5:00 PM',  dir: 'Inbound' }
-      ];
-
       const DEFAULT_CHECKLIST = [
-        { id:'b0', group:'Before You Go', text:'Fill out the Sint Maarten island entry form (E/D Card at entry.sx)', note:'Required for each traveler before arrival; save the confirmation email or QR code offline.', done:false },
-        { id:'b1', group:'Before You Go', text:'Finalize Dec 28–Jan 1 lodging', done:false },
+        { id:'b0', group:'Before You Go', text:'Fill out the Sint Maarten island entry form (E/D Card at entry.sx)', note:'Required for each traveler before arrival; save the confirmation email PDF or QR code offline.', done:false },
+        { id:'b1', group:'Before You Go', text:'Confirm group lodging details offline', done:false },
         { id:'b2', group:'Before You Go', text:'Download offline Google Maps for SXM', done:false },
         { id:'b3', group:'Before You Go', text:'Confirm T-Mobile Wi-Fi Calling enabled', done:false },
-        { id:'b4', group:'Before You Go', text:'Bring passports for border/activities', done:false },
+        { id:'b4', group:'Before You Go', text:'Bring passports for border & excursions', done:false },
         { id:'d1', group:'Dive Day (Dec 23)', text:'PADI Open Water cards / eCards', done:false },
         { id:'d2', group:'Dive Day (Dec 23)', text:'Personal mask & underwater camera', done:false },
-        { id:'d3', group:'Dive Day (Dec 23)', text:'Leave Maho ~7:40 AM (beat 8:30 bridge)', done:false },
+        { id:'d3', group:'Dive Day (Dec 23)', text:'Leave base ~7:40 AM (clear bridge early)', done:false },
         { id:'d4', group:'Dive Day (Dec 23)', text:'Verify rental gear count at check-in', done:false },
         { id:'h1', group:'Hikes & Ziplines', text:'Closed-toe hiking shoes', done:false },
         { id:'h2', group:'Hikes & Ziplines', text:'Water shoes for rocky Guana Bay pools', done:false },
-        { id:'h3', group:'Hikes & Ziplines', text:'Sun protection & electrolytes', done:false },
+        { id:'h3', group:'Hikes & Ziplines', text:'Reef-safe sun protection & electrolytes', done:false },
         { id:'h4', group:'Hikes & Ziplines', text:'Reserve Fly Zone Extreme slot', done:false },
         { id:'h5', group:'Hikes & Ziplines', text:'Pack small cash (Pinel ferry / tips)', done:false }
       ];
@@ -1431,6 +1436,8 @@
         basemap: 'esri-streets',
         activeDay: 'all',
         activeCategory: 'all',
+        activeFoodFilter: 'All Food',
+        foodMode: false,
         search: '',
         searchOpen: false,
         selectedId: null,
@@ -1445,7 +1452,7 @@
       const allStops = () => [...BASE_STOPS, ...state.customStops];
 
       // =========================================================================
-      // INIT STATIC ICONS
+      // STATIC ICONS
       // =========================================================================
       document.getElementById('datesTriggerIcon').innerHTML = SVG.cal;
       document.getElementById('datesTriggerChev').innerHTML = SVG.chevDown;
@@ -1459,7 +1466,8 @@
       document.getElementById('zoomInBtn').innerHTML = SVG.plus;
       document.getElementById('zoomOutBtn').innerHTML = SVG.minus;
       document.getElementById('barCardsIcon').innerHTML = SVG.cards;
-      document.getElementById('barBridgesIcon').innerHTML = SVG.tips;
+      document.getElementById('barFoodIcon').innerHTML = SVG.food;
+      document.getElementById('barTipsIcon').innerHTML = SVG.tips;
       document.getElementById('barChecklistIcon').innerHTML = SVG.listCheck;
       document.getElementById('barAddPinIcon').innerHTML = SVG.pinPlus;
       document.querySelectorAll('[data-close-modal]').forEach(b => b.innerHTML = SVG.x);
@@ -1471,10 +1479,8 @@
       const basemapGroup = L.layerGroup().addTo(map);
       const landGroup = L.layerGroup().addTo(map);
       const ferryGroup = L.layerGroup().addTo(map);
-      const trailGroup = L.layerGroup().addTo(map);
       const borderGroup = L.layerGroup().addTo(map);
       const markerGroup = L.layerGroup().addTo(map);
-      let markerById = {};
       let tempPickMarker = null;
       let tileErrTimestamps = [];
 
@@ -1525,7 +1531,7 @@
             tileErrTimestamps.push(now);
             if (tileErrTimestamps.length >= 3) {
               tileErrTimestamps = [];
-              showToast('OSM tiles blocked in this preview.', 'Switch to Esri Streets', () => setBasemap('esri-streets'));
+              showToast('OSM tiles blocked in preview.', 'Use Esri Streets', () => setBasemap('esri-streets'));
             }
           });
           tl.addTo(basemapGroup);
@@ -1546,9 +1552,6 @@
         renderOverlays();
       }
 
-      // =========================================================================
-      // TOAST
-      // =========================================================================
       function showToast(msg, actionLabel, onAction) {
         const el = document.getElementById('toast');
         el.innerHTML = `<span>${esc(msg)}</span>`;
@@ -1562,18 +1565,16 @@
         }
         el.classList.add('is-visible');
         clearTimeout(el._t);
-        el._t = setTimeout(() => el.classList.remove('is-visible'), actionLabel ? 5500 : 2500);
+        el._t = setTimeout(() => el.classList.remove('is-visible'), actionLabel ? 5500 : 2400);
       }
 
       // =========================================================================
-      // UNOBSTRUCTED VIEWPORT PADDING, AUTO-FIT & SAFE PAN
+      // VIEWPORT PADDING, AUTO-FIT & SAFE PAN
       // =========================================================================
       const isDesktop = () => window.innerWidth >= 960;
 
       function getSafePadding() {
-        if (isDesktop()) {
-          return { left: 428, right: 64, top: 40, bottom: 40 };
-        }
+        if (isDesktop()) return { left: 432, right: 64, top: 40, bottom: 40 };
         const topDockH = document.getElementById('topDock').getBoundingClientRect().height || 92;
         const bottomBarH = document.getElementById('mobileBottomBar').getBoundingClientRect().height || 54;
         const carEl = document.getElementById('mobileCarousel');
@@ -1593,14 +1594,15 @@
         return allStops().filter(s => {
           const dayOk = state.activeDay === 'all' || (s.days || []).includes(state.activeDay);
           const catOk = state.activeCategory === 'all' || s.cat === state.activeCategory;
-          const qOk = !q || [s.name, s.cat, s.address, s.note, s.tag].filter(Boolean).join(' ').toLowerCase().includes(q);
-          return dayOk && catOk && qOk;
+          const foodSubOk = state.activeCategory !== 'food' || state.activeFoodFilter === 'All Food' || s.foodSub === state.activeFoodFilter;
+          const qOk = !q || [s.name, s.cat, s.foodSub, s.address, s.note, s.tag].filter(Boolean).join(' ').toLowerCase().includes(q);
+          return dayOk && catOk && foodSubOk && qOk;
         });
       }
 
       function panToMarkerSafe(lat, lng, targetZoom) {
         const p = getSafePadding();
-        const z = targetZoom != null ? targetZoom : Math.max(map.getZoom(), 13);
+        const z = targetZoom != null ? targetZoom : Math.max(map.getZoom(), 14);
         const targetPt = map.project([lat, lng], z);
         const offsetX = (p.left - p.right) / 2;
         const offsetY = (p.top - p.bottom) / 2;
@@ -1613,7 +1615,7 @@
         if (list.length === 0) return;
         const p = getSafePadding();
         if (list.length === 1) {
-          panToMarkerSafe(list[0].lat, list[0].lng, 14);
+          panToMarkerSafe(list[0].lat, list[0].lng, 15);
           return;
         }
         const bounds = L.latLngBounds(list.map(s => [s.lat, s.lng]));
@@ -1629,14 +1631,14 @@
         map.fitBounds(bounds, {
           paddingTopLeft: [p.left, p.top],
           paddingBottomRight: [p.right, p.bottom],
-          maxZoom: 14,
+          maxZoom: 15,
           animate: true,
           duration: 0.45
         });
       }
 
       // =========================================================================
-      // POPOVERS & MODALS (PORTAL)
+      // POPOVERS & MODALS
       // =========================================================================
       const popoverBackdrop = document.getElementById('popoverBackdrop');
       const modalBackdrop = document.getElementById('modalBackdrop');
@@ -1660,7 +1662,7 @@
         const rect = anchorEl.getBoundingClientRect();
         const menuW = Math.min(304, window.innerWidth - 24);
         const left = Math.max(12, Math.min(rect.left, window.innerWidth - menuW - 12));
-        const top = Math.min(rect.bottom + 8, window.innerHeight - 240);
+        const top = Math.min(rect.bottom + 8, window.innerHeight - 260);
         menu.style.left = `${left}px`;
         menu.style.top = `${top}px`;
         menu.style.width = `${menuW}px`;
@@ -1688,23 +1690,47 @@
         state.activeModal = null;
         modalBackdrop.classList.remove('is-open');
         document.querySelectorAll('.modal-dialog').forEach(m => m.classList.remove('is-open'));
+        syncBottomNavActive();
       }
 
-      function openModal(id) {
-        closePopovers();
-        closeModals();
-        state.activeModal = id;
-        modalBackdrop.classList.add('is-open');
-        document.getElementById(id).classList.add('is-open');
+      function syncBottomNavActive() {
+        const m = state.activeModal;
+        document.getElementById('barCardsBtn').classList.toggle('is-active', !m && !state.foodMode && state.carouselOpen);
+        document.getElementById('barFoodBtn').classList.toggle('is-active', !m && state.foodMode);
+        document.getElementById('barTipsBtn').classList.toggle('is-active', m === 'tipsModal');
+        document.getElementById('barChecklistBtn').classList.toggle('is-active', m === 'checklistModal');
+        document.getElementById('barAddPinBtn').classList.toggle('is-active', m === 'addPinModal');
+      }
+
+      function setFoodMode(enabled) {
+        state.foodMode = Boolean(enabled);
+        syncBottomNavActive();
+        if (state.foodMode) {
+          state.activeCategory = 'food';
+        }
+        renderActivityTabs();
       }
 
       popoverBackdrop.addEventListener('click', closePopovers);
       modalBackdrop.addEventListener('click', closeModals);
-      document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', closeModals));
+      document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => {
+        if (state.activeModal === 'foodModal') {
+          setFoodMode(false);
+        }
+        closeModals();
+      }));
 
-      // =========================================================================
-      // RENDERERS
-      // =========================================================================
+      function openModal(id) {
+        closePopovers();
+        closeModals();
+        const el = document.getElementById(id);
+        if (!el) return;
+        state.activeModal = id;
+        modalBackdrop.classList.add('is-open');
+        el.classList.add('is-open');
+        syncBottomNavActive();
+      }
+
       function renderDatesTriggers() {
         const meta = DAYS_META.find(d => d.id === state.activeDay) || DAYS_META[0];
         const count = getFilteredStops().length;
@@ -1748,16 +1774,40 @@
       }
 
       function renderActivityTabs() {
+        const mobileWrap = document.getElementById('activityTabsMobile');
+        const desktopWrap = document.getElementById('activityTabsDesktop');
+
+        // 1. Mobile contextual swap: show Food sub-category pills in the top dock when Food mode is active
+        if (state.foodMode) {
+          const mustTrySpots = BASE_STOPS.filter(s => s.mustTry);
+          const foodHtml = FOOD_FILTERS.map(f => {
+            const cnt = f === 'All Food'
+              ? mustTrySpots.length
+              : mustTrySpots.filter(s => s.foodSub === f).length;
+            const isActive = state.activeFoodFilter === f;
+            const dot = f !== 'All Food' ? `<span class="activity-dot" style="background:var(--cat-food)"></span>` : '';
+            return `<button type="button" class="activity-tab ${isActive ? 'is-active' : ''}" data-top-food-filter="${esc(f)}" role="tab" aria-selected="${isActive}" style="${isActive ? 'background:var(--cat-food);border-color:var(--cat-food);color:#FFFFFF' : ''}">${dot}<span>${esc(f)}</span><span class="activity-count tabular">${cnt}</span></button>`;
+          }).join('');
+
+          mobileWrap.innerHTML = foodHtml;
+          mobileWrap.querySelectorAll('[data-top-food-filter]').forEach(btn => {
+            btn.addEventListener('click', e => {
+              e.stopPropagation();
+              applyFoodFilter(btn.dataset.topFoodFilter);
+              btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            });
+          });
+        }
+
+        // 2. Normal dynamic activity tabs (hide 0-count categories for selected date)
         const stopsForDate = state.activeDay === 'all'
           ? allStops()
           : allStops().filter(s => (s.days || []).includes(state.activeDay));
 
         const counts = {};
-        stopsForDate.forEach(s => {
-          counts[s.cat] = (counts[s.cat] || 0) + 1;
-        });
+        stopsForDate.forEach(s => { counts[s.cat] = (counts[s.cat] || 0) + 1; });
 
-        // Auto-reset to 'all' if the active category has 0 stops on the newly selected date
+        // Dynamically auto-reset if active category has 0 stops on the newly selected date
         if (state.activeCategory !== 'all' && !counts[state.activeCategory]) {
           state.activeCategory = 'all';
         }
@@ -1771,8 +1821,8 @@
           return `<button type="button" class="activity-tab ${state.activeCategory === k ? 'is-active' : ''}" data-cat="${k}" role="tab" aria-selected="${state.activeCategory === k}">${dot}<span>${label}</span><span class="activity-count tabular">${cnt}</span></button>`;
         }).join('');
 
-        ['activityTabsMobile', 'activityTabsDesktop'].forEach(containerId => {
-          const wrap = document.getElementById(containerId);
+        const targets = state.foodMode ? [desktopWrap] : [mobileWrap, desktopWrap];
+        targets.forEach(wrap => {
           wrap.innerHTML = html;
           wrap.querySelectorAll('.activity-tab').forEach(btn => {
             btn.addEventListener('click', e => {
@@ -1791,7 +1841,6 @@
       function renderOverlays() {
         landGroup.clearLayers();
         ferryGroup.clearLayers();
-        trailGroup.clearLayers();
         borderGroup.clearLayers();
 
         if (document.getElementById('ovBorder').checked) {
@@ -1800,12 +1849,9 @@
           L.marker([18.032, -63.058], { interactive: false, icon: L.divIcon({ className: '', html: '<span class="map-label">SX · Sint Maarten</span>', iconSize: [110, 14] }) }).addTo(borderGroup);
         }
         if (document.getElementById('ovFerry').checked) {
-          L.polyline(FERRY_LINE, { color: '#1D6FA5', weight: 2.3, opacity: 0.85, dashArray: '5,6' }).addTo(ferryGroup);
-          L.marker([18.1085, -63.014], { interactive: false, icon: L.divIcon({ className: '', html: '<span class="map-label-serif">Îlet de Pinel</span>', iconSize: [80, 16] }) }).addTo(ferryGroup);
-        }
-        if (document.getElementById('ovTrail').checked) {
-          TRAIL_CORRIDORS.forEach(t => {
-            L.polyline(t.coords, { color: '#B46914', weight: 2.8, opacity: 0.82, dashArray: '2,6' }).addTo(trailGroup);
+          BOAT_ROUTES.forEach(r => {
+            L.polyline(r.coords, { color: '#1D6FA5', weight: 2.3, opacity: 0.85, dashArray: '5,6' }).addTo(ferryGroup);
+            L.marker(r.labelPos, { interactive: false, icon: L.divIcon({ className: '', html: `<span class="map-label-serif">${esc(r.label)}</span>`, iconSize: [90, 16] }) }).addTo(ferryGroup);
           });
         }
         if (document.getElementById('ovLand').checked) {
@@ -1825,7 +1871,6 @@
 
       function renderMarkers() {
         markerGroup.clearLayers();
-        markerById = {};
         getFilteredStops().forEach(s => {
           const meta = CATS[s.cat] || CATS.explore;
           const active = state.selectedId === s.id;
@@ -1841,10 +1886,10 @@
             }),
             zIndexOffset: active ? 900 : (s.featured ? 400 : 100)
           });
-          m.bindTooltip(esc(s.name), { className: 'sxm-tip', direction: 'top', offset: [0, -34] });
+          const tipText = s.rating ? `${esc(s.name)} · ★ ${s.rating.toFixed(1)}` : esc(s.name);
+          m.bindTooltip(tipText, { className: 'sxm-tip', direction: 'top', offset: [0, -34] });
           m.on('click', () => selectStop(s.id, true));
           m.addTo(markerGroup);
-          markerById[s.id] = m;
         });
       }
 
@@ -1855,11 +1900,10 @@
 
         document.getElementById('barCardsLabel').textContent = `Cards (${list.length})`;
         document.getElementById('barCardsChev').innerHTML = state.carouselOpen ? SVG.chevDown : SVG.chevUp;
-        document.getElementById('barCardsBtn').classList.toggle('is-active', state.carouselOpen);
+        syncBottomNavActive();
         document.getElementById('sbMetaText').textContent = `${list.length} stop${list.length === 1 ? '' : 's'} · ${dayMeta.full}`;
         document.getElementById('sbResetBtn').style.display = hasFilter ? 'inline-flex' : 'none';
 
-        // Mobile Carousel
         const car = document.getElementById('mobileCarousel');
         if (!list.length) {
           car.innerHTML = `<div class="carousel-card" style="align-items:center;justify-content:center;gap:8px;padding:14px">
@@ -1870,16 +1914,16 @@
           car.innerHTML = list.map(s => {
             const meta = CATS[s.cat] || CATS.explore;
             const act = state.selectedId === s.id;
-            const dayTag = s.tag || ((s.days || []).length >= 8 ? 'Dec 20–28' : `Dec ${s.days.join(', ')}`);
+            const badge = s.rating
+              ? `<span class="rating-pill tabular">${SVG.star} ${s.rating.toFixed(1)}</span>`
+              : `<span class="day-pill-tag tabular ${s.featured ? 'featured-tag' : ''}">${esc(s.tag || ((s.days || []).length >= 8 ? 'Dec 21–28' : 'Dec ' + s.days.join(', ')))}</span>`;
             return `
               <div class="carousel-card ${act ? 'is-active' : ''}" data-card-id="${esc(s.id)}">
                 <div class="card-eyebrow" style="color:${meta.color}">
-                  <span class="card-eyebrow-left"><span class="activity-dot" style="background:${meta.color}"></span>${meta.label}</span>
-                  <span class="day-pill-tag tabular ${s.featured ? 'featured-tag' : ''}">${esc(dayTag)}</span>
+                  <span class="card-eyebrow-left"><span class="activity-dot" style="background:${meta.color}"></span>${s.foodSub || meta.label}</span>
+                  ${badge}
                 </div>
-                <div class="card-title-row">
-                  <h3 class="card-title">${esc(s.name)}</h3>
-                </div>
+                <div class="card-title-row"><h3 class="card-title">${esc(s.name)}</h3></div>
                 <div class="card-meta-row">
                   <p class="card-sub">${esc(s.address || s.hours || s.note || '')}</p>
                   <button type="button" class="btn-details" data-detail-id="${esc(s.id)}">Details</button>
@@ -1888,7 +1932,6 @@
           }).join('');
         }
 
-        // Desktop List
         const dList = document.getElementById('desktopList');
         if (!list.length) {
           dList.innerHTML = `<div class="info-card" style="text-align:center;padding:22px 14px">
@@ -1899,12 +1942,14 @@
           dList.innerHTML = list.map(s => {
             const meta = CATS[s.cat] || CATS.explore;
             const act = state.selectedId === s.id;
-            const dayTag = s.tag || ((s.days || []).length >= 8 ? 'Dec 20–28' : `Dec ${s.days.join(', ')}`);
+            const badge = s.rating
+              ? `<span class="rating-pill tabular">${SVG.star} ${s.rating.toFixed(1)}</span>`
+              : `<span class="day-pill-tag tabular ${s.featured ? 'featured-tag' : ''}">${esc(s.tag || ((s.days || []).length >= 8 ? 'Dec 21–28' : 'Dec ' + s.days.join(', ')))}</span>`;
             return `
               <article class="sb-card ${act ? 'is-active' : ''}" data-card-id="${esc(s.id)}">
                 <div class="card-eyebrow" style="color:${meta.color}">
-                  <span class="card-eyebrow-left"><span class="activity-dot" style="background:${meta.color}"></span>${meta.label}</span>
-                  <span class="day-pill-tag tabular ${s.featured ? 'featured-tag' : ''}">${esc(dayTag)}</span>
+                  <span class="card-eyebrow-left"><span class="activity-dot" style="background:${meta.color}"></span>${s.foodSub || meta.label}</span>
+                  ${badge}
                 </div>
                 <div class="card-title-row">
                   <h3 class="card-title">${esc(s.name)}</h3>
@@ -1915,7 +1960,6 @@
           }).join('');
         }
 
-        // Bind card clicks
         document.querySelectorAll('[data-card-id]').forEach(el => {
           el.addEventListener('click', e => {
             if (e.target.closest('[data-detail-id]')) return;
@@ -1928,8 +1972,100 @@
             openDetailModal(btn.dataset.detailId);
           });
         });
-        document.querySelectorAll('[data-reset-all]').forEach(btn => {
-          btn.addEventListener('click', resetFilters);
+        document.querySelectorAll('[data-reset-all]').forEach(btn => btn.addEventListener('click', resetFilters));
+      }
+
+      // =========================================================================
+      // CURATED FOOD & MUST-TRY TAB / MODAL (12 VERIFIED 4.4+ STAR SPOTS)
+      // =========================================================================
+      const FOOD_FILTERS = ['All Food', 'Bakery & Crêpes', 'Coffee', 'Dinner'];
+
+      function applyFoodFilter(filterName) {
+        state.activeFoodFilter = filterName;
+        state.activeCategory = 'food';
+        state.selectedId = null;
+        renderFoodPanel();
+        renderAll();
+        fitFilteredBounds();
+      }
+
+      function renderFoodPanel() {
+        const mustTrySpots = BASE_STOPS
+          .filter(s => s.mustTry)
+          .sort((a, b) => (b.rating || 0) - (a.rating || 0));
+
+        const filtered = state.activeFoodFilter === 'All Food'
+          ? mustTrySpots
+          : mustTrySpots.filter(s => s.foodSub === state.activeFoodFilter);
+
+        const listHtml = filtered.map(s => `
+          <article class="food-card">
+            <div class="food-card-head">
+              <div style="min-width:0">
+                <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--cat-food);margin-bottom:2px">${esc(s.foodSub)}</div>
+                <h4 class="food-card-title">${esc(s.name)}</h4>
+              </div>
+              <span class="rating-pill tabular" style="flex-shrink:0">${SVG.star} ${s.rating.toFixed(1)} (${s.reviews})</span>
+            </div>
+            <div class="food-card-meta">
+              <div><strong>Location:</strong> ${esc(s.address)}</div>
+              <div><strong>Hours:</strong> ${esc(s.hours)}</div>
+              <div style="margin-top:3px">${esc(s.note)}</div>
+            </div>
+            <div class="food-card-actions">
+              <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}" target="_blank" rel="noopener noreferrer">${SVG.external} Google Maps</a>
+              <button type="button" class="btn btn-sm btn-primary" data-view-food-id="${esc(s.id)}">View on Map</button>
+            </div>
+          </article>
+        `).join('');
+
+        // Mobile Food modal: no duplicate filter chips (controlled by the top pill strip)
+        const mobileEl = document.getElementById('foodModalBody');
+        mobileEl.innerHTML = `
+          <p style="margin:0;font-size:11.5px;color:var(--ink-secondary);line-height:1.45">
+            Showing <strong>${esc(state.activeFoodFilter)}</strong> (${filtered.length}) · 4.4+ star verified spots. Use the top pills to filter.
+          </p>
+          ${listHtml}`;
+
+        // Desktop sidebar Food pane: keeps desktop filter chips synced
+        const desktopEl = document.getElementById('desktopFoodContent');
+        desktopEl.innerHTML = `
+          <p style="margin:0;font-size:11.5px;color:var(--ink-secondary);line-height:1.45">
+            Curated 4.4+ star bakeries, specialty coffee, crêpes, and Grand-Case dinner restaurants.
+          </p>
+          <div class="food-filter-strip no-scrollbar" role="tablist" aria-label="Food sub-filters">
+            ${FOOD_FILTERS.map(f => {
+              const cnt = f === 'All Food' ? mustTrySpots.length : mustTrySpots.filter(s => s.foodSub === f).length;
+              return `<button type="button" class="food-chip ${state.activeFoodFilter === f ? 'is-active' : ''}" data-food-filter="${esc(f)}">${esc(f)} (${cnt})</button>`;
+            }).join('')}
+          </div>
+          ${listHtml}`;
+
+        desktopEl.querySelectorAll('[data-food-filter]').forEach(btn => {
+          btn.addEventListener('click', () => applyFoodFilter(btn.dataset.foodFilter));
+        });
+
+        [mobileEl, desktopEl].forEach(el => {
+          el.querySelectorAll('[data-view-food-id]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.viewFoodId;
+              state.activeDay = 'all';
+              state.activeCategory = 'food';
+              state.search = '';
+              document.getElementById('mobileSearchInput').value = '';
+              document.getElementById('desktopSearchInput').value = '';
+              closeModals();
+              if (isDesktop()) {
+                document.querySelectorAll('.sb-tab').forEach(b => b.classList.toggle('is-active', b.dataset.sbTab === 'explore'));
+                document.querySelectorAll('.sb-pane').forEach(p => p.classList.toggle('is-active', p.id === 'sb-explore'));
+              } else {
+                state.carouselOpen = true;
+                document.getElementById('mobileCarousel').classList.remove('is-hidden');
+              }
+              renderAll();
+              selectStop(id, false);
+            });
+          });
         });
       }
 
@@ -1943,7 +2079,7 @@
         state.selectedId = id;
         renderMarkers();
         renderCards();
-        panToMarkerSafe(s.lat, s.lng, Math.max(map.getZoom(), 14));
+        panToMarkerSafe(s.lat, s.lng, Math.max(map.getZoom(), 15));
         const carCard = document.querySelector(`#mobileCarousel [data-card-id="${id}"]`);
         if (carCard && state.carouselOpen) carCard.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
         const sbCard = document.querySelector(`#desktopList [data-card-id="${id}"]`);
@@ -1958,9 +2094,9 @@
         document.getElementById('detailModalTitle').textContent = s.name;
         document.getElementById('detailModalBody').innerHTML = `
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <span class="day-pill-tag" style="background:${meta.color}1A;color:${meta.color};font-weight:700">${meta.label}</span>
+            <span class="day-pill-tag" style="background:${meta.color}1A;color:${meta.color};font-weight:700">${esc(s.foodSub || meta.label)}</span>
+            ${s.rating ? `<span class="rating-pill tabular">${SVG.star} ${s.rating.toFixed(1)} (${s.reviews} reviews)</span>` : ''}
             ${s.tag ? `<span class="day-pill-tag tabular ${s.featured ? 'featured-tag' : ''}">${esc(s.tag)}</span>` : ''}
-            <span class="day-pill-tag tabular">${(s.days || []).length >= 8 ? 'Dec 20–28' : 'Dec ' + (s.days || []).join(', ')}</span>
           </div>
           ${s.address ? `<div class="info-card"><h4>Location</h4><p>${esc(s.address)}</p></div>` : ''}
           ${s.hours ? `<div class="info-card"><h4>Hours</h4><p>${esc(s.hours)}</p></div>` : ''}
@@ -1987,73 +2123,39 @@
       }
 
       // =========================================================================
-      // BRIDGES & TIPS (LIVE AST UTC-4 CLOCK)
+      // TIPS & CHECKLIST
       // =========================================================================
-      function getBridgeStatus() {
-        const fmt = new Intl.DateTimeFormat('en-US', {
-          timeZone: 'America/Lower_Princes', hour12: false, hour: '2-digit', minute: '2-digit'
-        });
-        const parts = Object.fromEntries(fmt.formatToParts(new Date()).map(p => [p.type, p.value]));
-        const h = parseInt(parts.hour, 10) % 24;
-        const m = parseInt(parts.minute, 10);
-        const nowMins = h * 60 + m;
-        let idx = BRIDGE_TIMES.findIndex(b => b.h * 60 + b.m > nowMins);
-        let diff = 0, tomorrow = false;
-        if (idx === -1) {
-          idx = 0; tomorrow = true;
-          diff = (24 * 60 - nowMins) + BRIDGE_TIMES[0].h * 60 + BRIDGE_TIMES[0].m;
-        } else {
-          diff = (BRIDGE_TIMES[idx].h * 60 + BRIDGE_TIMES[idx].m) - nowMins;
-        }
-        const h12 = h % 12 === 0 ? 12 : h % 12;
-        return {
-          clock: `${h12}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'} AST`,
-          next: BRIDGE_TIMES[idx],
-          idx,
-          tomorrow,
-          diff,
-          soon: diff <= 25
-        };
-      }
-
-      function buildBridgesHTML() {
-        return `
+      function renderTips() {
+        const html = `
           <div class="info-card" style="border-color:var(--accent);background:var(--surface-tint)">
             <h4>Island Entry Form (E/D Card)</h4>
             <p>Each traveler must complete the online Embarkation/Disembarkation card at <strong>entry.sx</strong> before arrival. Save the confirmation email PDF or QR code offline for immigration.</p>
           </div>
           <div class="info-card">
             <h4>Simpson Bay Bridge &amp; Causeway</h4>
-            <p>The Simpson Bay drawbridge swings open for yachts on set schedules, pausing road traffic between Maho/Airport and Simpson Bay/Philipsburg for ~15–30 min. Leave extra buffer around the hour/half-hour, or take the Causeway Bridge as a backup route.</p>
+            <p>The Simpson Bay drawbridge opens on scheduled intervals for yachts, pausing traffic between Maho/Airport and Simpson Bay/Philipsburg for ~15–30 min. Leave buffer time around the hour/half-hour, or use the Causeway Bridge as a backup route.</p>
           </div>
           <div class="info-card">
             <h4>Dive Day Timing</h4>
-            <p>Wednesday, Dec 23 morning check-in at Simpson Bay Resort Marina (8:15 AM). Leave the Maho area early (~7:40 AM) to beat traffic and bridge openings, and respect the 18-hour no-fly rule after diving.</p>
+            <p>Confirmed 2-tank morning dive Wed, Dec 23 (8:15 AM check-in at Simpson Bay Resort Marina). Leave base ~7:40 AM to beat bridge openings and respect the 18-hour no-fly rule after diving.</p>
           </div>
           <div class="info-card">
             <h4>Connectivity &amp; Offline Maps</h4>
-            <p>Enable T-Mobile Wi-Fi Calling before flying to avoid cellular roaming charges on local calls. Download Sint Maarten offline in Google Maps before hiking Pic Paradis or heading offshore.</p>
+            <p>Enable T-Mobile Wi-Fi Calling before flying to avoid roaming charges on local calls. Download Sint Maarten offline in Google Maps before hiking Pic Paradis or heading offshore.</p>
           </div>
           <div class="info-card">
             <h4>Hike &amp; Zipline Prep</h4>
-            <p>Closed-toe shoes are required for ziplining at Rainforest Adventure and Loterie Farm. Pack sturdy shoes, sun protection, and extra water for Pic Paradis, Sentier des Froussards / Petites Cayes, and the Guana Bay coastal trail—plus water shoes for rocky pools.</p>
+            <p>Closed-toe shoes are required at Rainforest Adventure and Loterie Farm. Bring sturdy shoes, sun protection, and extra water for Pic Paradis, Sentier des Froussards / Petites Cayes, and Guana Bay—plus water shoes for rocky pools.</p>
           </div>`;
+        document.getElementById('tipsModalBody').innerHTML = html;
+        document.getElementById('desktopTipsContent').innerHTML = html;
       }
 
-      function updateBridges() {
-        const html = buildBridgesHTML();
-        document.getElementById('bridgesModalBody').innerHTML = html;
-        document.getElementById('desktopBridgesContent').innerHTML = html;
-      }
-
-      // =========================================================================
-      // CHECKLIST
-      // =========================================================================
       function renderChecklist() {
         const done = state.checklist.filter(i => i.done).length;
         const total = state.checklist.length;
         const pct = total ? Math.round((done / total) * 100) : 0;
-        document.getElementById('barChecklistLabel').textContent = `Checklist ${done}/${total}`;
+        document.getElementById('barChecklistLabel').textContent = `List ${done}/${total}`;
 
         const groups = ['Before You Go', 'Dive Day (Dec 23)', 'Hikes & Ziplines'];
         const html = `
@@ -2100,7 +2202,7 @@
       }
 
       // =========================================================================
-      // ADD CUSTOM PIN FORM (WITH PICK ON MAP + JSON EXPORT/IMPORT)
+      // ADD CUSTOM PIN FORM
       // =========================================================================
       function buildAddPinHTML(prefix) {
         const dayOpts = DAYS_META.filter(d => d.id !== 'all').map(d =>
@@ -2124,12 +2226,7 @@
             <label class="field-label">Notes</label>
             <textarea class="field-textarea" name="note" rows="2" placeholder="Timing, parking, or tips…"></textarea>
             <button type="submit" class="btn btn-primary w-full" style="margin-top:10px">Save Custom Pin</button>
-          </form>
-          <div style="height:1px;background:var(--border);margin:4px 0"></div>
-          <div class="grid-2">
-            <button type="button" class="btn" data-export-json>Export JSON</button>
-            <label class="btn" style="cursor:pointer">Import JSON<input type="file" accept="application/json" data-import-json style="display:none" /></label>
-          </div>`;
+          </form>`;
       }
 
       function mountAddPinForms() {
@@ -2173,52 +2270,20 @@
             showToast(`Added "${name}"`);
           });
         });
-
-        document.querySelectorAll('[data-export-json]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const blob = new Blob([JSON.stringify({ customStops: state.customStops, checklist: state.checklist }, null, 2)], { type: 'application/json' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'sxm-atlas-backup.json';
-            a.click();
-            URL.revokeObjectURL(a.href);
-            showToast('Exported sxm-atlas-backup.json');
-          });
-        });
-
-        document.querySelectorAll('[data-import-json]').forEach(input => {
-          input.addEventListener('change', e => {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-              try {
-                const data = JSON.parse(reader.result);
-                if (Array.isArray(data.customStops)) { state.customStops = data.customStops; store.set(LS.pins, state.customStops); }
-                if (Array.isArray(data.checklist)) { state.checklist = data.checklist; store.set(LS.checklist, state.checklist); }
-                renderAll();
-                renderChecklist();
-                fitFilteredBounds();
-                showToast('Imported JSON backup');
-              } catch {
-                showToast('Invalid JSON file');
-              }
-            };
-            reader.readAsText(file);
-          });
-        });
       }
 
       // =========================================================================
-      // MASTER RENDER & RESET
+      // MASTER RENDER & EVENTS
       // =========================================================================
       function resetFilters() {
         state.activeDay = 'all';
         state.activeCategory = 'all';
+        state.activeFoodFilter = 'All Food';
         state.search = '';
         state.selectedId = null;
         document.getElementById('mobileSearchInput').value = '';
         document.getElementById('desktopSearchInput').value = '';
+        setFoodMode(false);
         renderAll();
         fitFilteredBounds();
       }
@@ -2231,28 +2296,15 @@
         renderCards();
       }
 
-      // =========================================================================
-      // WIRE EVENTS
-      // =========================================================================
-      document.getElementById('datesTrigger').addEventListener('click', e => {
-        e.stopPropagation();
-        openDatesMenu(e.currentTarget);
-      });
-      document.getElementById('datesTriggerDesktop').addEventListener('click', e => {
-        e.stopPropagation();
-        openDatesMenu(e.currentTarget);
-      });
-      document.getElementById('layersToggleBtn').addEventListener('click', e => {
-        e.stopPropagation();
-        openLayersMenu();
-      });
+      document.getElementById('datesTrigger').addEventListener('click', e => { e.stopPropagation(); openDatesMenu(e.currentTarget); });
+      document.getElementById('datesTriggerDesktop').addEventListener('click', e => { e.stopPropagation(); openDatesMenu(e.currentTarget); });
+      document.getElementById('layersToggleBtn').addEventListener('click', e => { e.stopPropagation(); openLayersMenu(); });
       document.getElementById('brandResetMobile').addEventListener('click', resetFilters);
       document.getElementById('brandResetDesktop').addEventListener('click', resetFilters);
       document.getElementById('sbResetBtn').addEventListener('click', resetFilters);
 
       document.getElementById('themeBtnMobile').addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
       document.getElementById('themeBtnDesktop').addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
-
       document.getElementById('fitBtn').addEventListener('click', fitFilteredBounds);
       document.getElementById('zoomInBtn').addEventListener('click', () => map.zoomIn());
       document.getElementById('zoomOutBtn').addEventListener('click', () => map.zoomOut());
@@ -2284,14 +2336,41 @@
 
       // Mobile bottom bar
       document.getElementById('barCardsBtn').addEventListener('click', () => {
+        if (state.foodMode) {
+          setFoodMode(false);
+          closeModals();
+          state.activeCategory = 'all';
+          state.carouselOpen = true;
+          document.getElementById('mobileCarousel').classList.remove('is-hidden');
+          renderAll();
+          setTimeout(() => { map.invalidateSize(); fitFilteredBounds(); }, 60);
+          return;
+        }
         state.carouselOpen = !state.carouselOpen;
         document.getElementById('mobileCarousel').classList.toggle('is-hidden', !state.carouselOpen);
         renderCards();
         setTimeout(() => { map.invalidateSize(); fitFilteredBounds(); }, 60);
       });
-      document.getElementById('barBridgesBtn').addEventListener('click', () => { updateBridges(); openModal('bridgesModal'); });
-      document.getElementById('barChecklistBtn').addEventListener('click', () => openModal('checklistModal'));
-      document.getElementById('barAddPinBtn').addEventListener('click', () => openModal('addPinModal'));
+      document.getElementById('barFoodBtn').addEventListener('click', () => {
+        closeModals();
+        if (state.foodMode) {
+          setFoodMode(false);
+          state.activeCategory = 'all';
+          state.activeFoodFilter = 'All Food';
+          renderAll();
+          fitFilteredBounds();
+          return;
+        }
+        setFoodMode(true);
+        state.carouselOpen = true;
+        document.getElementById('mobileCarousel').classList.remove('is-hidden');
+        renderFoodPanel();
+        renderAll();
+        setTimeout(() => { map.invalidateSize(); fitFilteredBounds(); }, 60);
+      });
+      document.getElementById('barTipsBtn').addEventListener('click', () => { setFoodMode(false); renderTips(); openModal('tipsModal'); });
+      document.getElementById('barChecklistBtn').addEventListener('click', () => { setFoodMode(false); openModal('checklistModal'); });
+      document.getElementById('barAddPinBtn').addEventListener('click', () => { setFoodMode(false); openModal('addPinModal'); });
 
       // Desktop sidebar tabs
       document.querySelectorAll('.sb-tab').forEach(btn => {
@@ -2299,20 +2378,29 @@
           document.querySelectorAll('.sb-tab').forEach(b => b.classList.remove('is-active'));
           document.querySelectorAll('.sb-pane').forEach(p => p.classList.remove('is-active'));
           btn.classList.add('is-active');
-          document.getElementById(`sb-${btn.dataset.sbTab}`).classList.add('is-active');
+          const pane = document.getElementById(`sb-${btn.dataset.sbTab}`);
+          if (pane) pane.classList.add('is-active');
+          if (btn.dataset.sbTab === 'food') renderFoodPanel();
+          if (btn.dataset.sbTab === 'tips') renderTips();
+          if (btn.dataset.sbTab === 'checklist') renderChecklist();
         });
       });
 
-      // Layers & Basemap
-      document.querySelectorAll('input[name="basemap"]').forEach(r => r.addEventListener('change', () => setBasemap(r.value)));
-      ['ovLand', 'ovFerry', 'ovTrail', 'ovBorder'].forEach(id => document.getElementById(id).addEventListener('change', renderOverlays));
+      // Basemap & overlay toggles
+      document.querySelectorAll('input[name="basemap"]').forEach(r => {
+        r.addEventListener('change', () => { setBasemap(r.value); closePopovers(); });
+      });
+      ['ovLand', 'ovFerry', 'ovBorder'].forEach(id => {
+        document.getElementById(id).addEventListener('change', renderOverlays);
+      });
 
-      // Pick on map
+      // Pick on map mode
       document.getElementById('cancelPickBtn').addEventListener('click', () => {
         state.pickMode = false;
         document.getElementById('pickBanner').classList.remove('is-visible');
         document.getElementById('map').style.cursor = '';
       });
+
       map.on('click', e => {
         if (!state.pickMode) return;
         state.pickMode = false;
@@ -2326,7 +2414,6 @@
         showToast('Coordinates captured');
       });
 
-      // Keyboard Escape
       document.addEventListener('keydown', e => {
         if (e.key !== 'Escape') return;
         closePopovers();
@@ -2338,7 +2425,6 @@
         }
       });
 
-      // Debounced Resize / Orientation Change
       let resizeTimer = null;
       window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
@@ -2354,8 +2440,9 @@
       applyTheme(state.theme);
       setBasemap('esri-streets');
       mountAddPinForms();
+      renderFoodPanel();
+      renderTips();
       renderChecklist();
-      updateBridges();
       renderAll();
       setTimeout(() => { map.invalidateSize(); fitFilteredBounds(); }, 80);
     })();
